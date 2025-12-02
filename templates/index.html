@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CipherKey – Password Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-container">
+    <h1 class="app-title">CipherKey <span>Password Generator</span></h1>
+
+    <div class="card">
+      <!-- Generated password + copy -->
+      <div class="password-row">
+        <input id="passwordOutput" type="text" readonly placeholder="Click generate to create a password" />
+        <button id="copyBtn" class="btn ghost">Copy</button>
+      </div>
+      <p style="margin-top: 1rem; font-size: 0.75rem; color: #8892b0;">
+        Tip: For important accounts, use 12–16+ characters and avoid reusing passwords across sites.</p>
+
+
+      <!-- Length slider -->
+      <div class="control-row">
+        <label for="lengthRange">Length</label>
+        <div class="length-display">
+          <input id="lengthRange" type="range" min="4" max="64" value="12" />
+          <span id="lengthValue">12</span>
+        </div>
+      </div>
+
+      <!-- Options -->
+      <div class="options-grid">
+        <label>
+          <input type="checkbox" id="optLower" checked />
+          <span>Lowercase (a-z)</span>
+        </label>
+        <label>
+          <input type="checkbox" id="optUpper" checked />
+          <span>Uppercase (A-Z)</span>
+        </label>
+        <label>
+          <input type="checkbox" id="optDigits" checked />
+          <span>Numbers (0-9)</span>
+        </label>
+        <label>
+          <input type="checkbox" id="optSymbols" checked />
+          <span>Symbols (!@#…)</span>
+        </label>
+      </div>
+
+      <!-- Strength meter -->
+      <div class="strength-row">
+        <span>Strength</span>
+        <div class="strength-bar">
+          <div id="strengthFill" class="strength-fill weak"></div>
+        </div>
+        <span id="strengthLabel" class="strength-label">Weak</span>
+      </div>
+
+      <!-- Generate button -->
+      <div class="actions">
+        <button id="generateBtn" class="btn primary">Generate Password</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
